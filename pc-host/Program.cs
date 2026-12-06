@@ -78,17 +78,8 @@ namespace PcPortHost
             if (IsExtended(vk)) flags |= KEYEVENTF_EXTENDEDKEY;
             INPUT[] inputs = new INPUT[1];
             inputs[0].type = INPUT_KEYBOARD;
-            if (scan != 0 && !IsMediaKey(vk))
-            {
-                flags |= KEYEVENTF_SCANCODE;
-                inputs[0].u.ki.wVk = 0;
-                inputs[0].u.ki.wScan = (ushort)scan;
-            }
-            else
-            {
-                inputs[0].u.ki.wVk = vk;
-                inputs[0].u.ki.wScan = (ushort)scan;
-            }
+            inputs[0].u.ki.wVk = vk;
+            inputs[0].u.ki.wScan = (ushort)scan;
             inputs[0].u.ki.dwFlags = flags;
             SendInput(1, inputs, InputSize);
         }
@@ -260,6 +251,7 @@ namespace PcPortHost
         static readonly HashSet<ushort> HeldKeys = new HashSet<ushort>();
         static readonly HashSet<string> HeldMouse = new HashSet<string>();
         static volatile bool PcControlEnabled = true;
+        static volatile bool LoggedFirstInput = false;
         static volatile string ActiveProfile = "fps";
         static volatile string InputMode = "auto";
         static volatile int CustomSensitivity = 0;
@@ -286,11 +278,20 @@ namespace PcPortHost
         {
             try
             {
+                Assembly asm = null;
                 string baseDir = AppDomain.CurrentDomain.BaseDirectory;
                 string dllPath = Path.Combine(baseDir, "lib", "Nefarius.ViGEm.Client.dll");
                 if (!File.Exists(dllPath)) dllPath = Path.Combine(baseDir, "..", "lib", "Nefarius.ViGEm.Client.dll");
-                if (!File.Exists(dllPath)) return;
-                Assembly asm = Assembly.LoadFrom(dllPath);
+                if (File.Exists(dllPath))
+                {
+                    asm = Assembly.LoadFrom(dllPath);
+                }
+                else
+                {
+                    byte[] embedded = ReadEmbeddedOrFile("Nefarius.ViGEm.Client.dll");
+                    if (embedded == null) return;
+                    asm = Assembly.Load(embedded);
+                }
                 Type clientType = asm.GetType("Nefarius.ViGEm.Client.ViGEmClient");
                 vigemClient = Activator.CreateInstance(clientType);
                 x360 = clientType.GetMethod("CreateXbox360Controller", Type.EmptyTypes).Invoke(vigemClient, null);
@@ -803,6 +804,11 @@ namespace PcPortHost
                         else if (type == "c")
                         {
                             int m = msg.ContainsKey("m") ? Convert.ToInt32(msg["m"]) : 0;
+                            if (!LoggedFirstInput && m != 0)
+                            {
+                                LoggedFirstInput = true;
+                                Console.WriteLine("[Input] Receiving controller packets! Mode=" + EffectiveInputMode() + ", PcControl=" + PcControlEnabled);
+                            }
                             IList ax = msg.ContainsKey("a") ? msg["a"] as IList : null;
                             double lx = ax != null && ax.Count > 0 ? ToDouble(ax[0]) : 0;
                             double ly = ax != null && ax.Count > 1 ? ToDouble(ax[1]) : 0;

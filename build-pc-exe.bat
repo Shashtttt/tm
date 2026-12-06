@@ -13,6 +13,7 @@ if not exist dist mkdir dist
   /resource:public\qr.js,qr.js ^
   /resource:public\manifest.json,manifest.json ^
   /resource:public\icon.svg,icon.svg ^
+  /resource:lib\Nefarius.ViGEm.Client.dll,Nefarius.ViGEm.Client.dll ^
   /out:dist\PC-PORT-Host.exe pc-host\Program.cs
 if %errorlevel%==0 (
   echo SUCCESS: Built dist\PC-PORT-Host.exe
