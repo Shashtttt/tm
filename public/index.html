@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#070912" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>PC PORT :: Mobile Gaming Console &amp; PS5 / Xbox Controller</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-skin="ps5">
+  <div id="app">
+    <!-- Top Console Status Bar -->
+    <header id="console-bar">
+      <div class="bar-left">
+        <button id="btn-home" class="pill-btn icon-pill" title="Console Home">
+          <span class="dot-logo"></span>
+          <span class="brand-text">PC PORT</span>
+        </button>
+        <div class="skin-switch" role="group" aria-label="Controller Type">
+          <button class="skin-btn active" data-skin="ps5">PS5 DualSense</button>
+          <button class="skin-btn" data-skin="xbox">Xbox Series X</button>
+          <button class="skin-btn" data-skin="xbox-s">Xbox Series S</button>
+        </div>
+      </div>
+
+      <div class="bar-center">
+        <span id="ws-badge" class="status-pill offline">
+          <span class="pulse-dot"></span>
+          <span id="ws-label">Connecting...</span>
+        </span>
+        <button id="btn-set-host" class="pill-btn" title="Set PC IP Address (for Mobile App)">PC IP</button>
+        <span id="latency-badge" class="status-pill muted">-- ms</span>
+        <button id="btn-pc-toggle" class="pill-btn pc-toggle on" title="Toggle sending inputs to Windows PC">
+          PC Control: <strong id="pc-toggle-state">ON</strong>
+        </button>
+      </div>
+
+      <div class="bar-right">
+        <button id="btn-gyro" class="pill-btn" title="Toggle Gyro Aim">Gyro: OFF</button>
+        <button id="btn-haptics" class="pill-btn active" title="Toggle Vibration">Haptics: ON</button>
+        <button id="btn-fullscreen" class="pill-btn" title="Fullscreen & Landscape">Fullscreen</button>
+        <span id="clock-display" class="clock-text">00:00</span>
+      </div>
+    </header>
+
+    <!-- VIEW 1: CONSOLE HOME LAUNCHER -->
+    <main id="view-home" class="view active">
+      <section class="hero-strip">
+        <div class="hero-copy">
+          <div class="hero-tag">MOBILE GAMING CONSOLE &bull; DUAL CONTROLLER</div>
+          <h1>Play PC Games &amp; Console Titles From Your Phone</h1>
+          <p>Switch seamlessly between full <strong>PS5 DualSense</strong>, <strong>Xbox Series X</strong>, and <strong>Xbox Series S</strong> layouts with every trigger, bumper, stick, D-pad, L3/R3, Touchpad, Share &amp; Guide button over Wi-Fi, USB, or Bluetooth.</p>
+        </div>
+        <div class="hero-quick">
+          <div class="quick-row">
+            <label for="home-profile-select">PC Game Profile</label>
+            <select id="home-profile-select">
+              <option value="fps">FPS / Action Shooter (WASD + Mouse)</option>
+              <option value="racing">Racing / Arcade Drift</option>
+              <option value="platformer">Fighting / Retro / 2D</option>
+              <option value="desktop">PC Media &amp; Mouse Remote</option>
+            </select>
+          </div>
+          <div class="quick-actions">
+            <button id="launch-pc-controller" class="primary-cta">Open Full Controller</button>
+            <button id="launch-pc-dashboard" class="secondary-cta">PC Host &amp; QR Code</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="tiles-grid">
+        <article class="game-tile tile-controller" data-action="controller">
+          <div class="tile-badge">PC PORT</div>
+          <div class="tile-art art-controller">
+            <div class="art-ring"></div>
+            <span>🎮</span>
+          </div>
+          <div class="tile-body">
+            <h3>PC Controller Mode</h3>
+            <p>Full-screen Xbox Series X or PS5 DualSense controller over Wi-Fi with analog triggers &amp; touchpad mouse.</p>
+            <span class="tile-cta">Launch Controller &rarr;</span>
+          </div>
+        </article>
+
+        <article class="game-tile tile-racer" data-action="game-racer">
+          <div class="tile-badge">CONSOLE GAME</div>
+          <div class="tile-art art-racer">
+            <div class="art-ring"></div>
+            <span>🏎️</span>
+          </div>
+          <div class="tile-body">
+            <h3>Cyber Drift</h3>
+            <p>Neon arcade street racer. Steer with Left Stick, RT/R2 Gas, LT/L2 Drift, A/Cross Nitro, B/Circle Handbrake.</p>
+            <span class="tile-cta">Play Now &rarr;</span>
+          </div>
+        </article>
+
+        <article class="game-tile tile-shooter" data-action="game-shooter">
+          <div class="tile-badge">CONSOLE GAME</div>
+          <div class="tile-art art-shooter">
+            <div class="art-ring"></div>
+            <span>🚀</span>
+          </div>
+          <div class="tile-body">
+            <h3>Starbreaker DX</h3>
+            <p>Twin-stick arcade space combat. Left Stick Move, Right Stick Aim, RT/R2 Laser, LB/L1 Dash, RB/R1 Missiles.</p>
+            <span class="tile-cta">Play Now &rarr;</span>
+          </div>
+        </article>
+
+        <article class="game-tile tile-lab" data-action="lab">
+          <div class="tile-badge">DIAGNOSTICS</div>
+          <div class="tile-art art-lab">
+            <div class="art-ring"></div>
+            <span>⚡</span>
+          </div>
+          <div class="tile-body">
+            <h3>All-Button Tester Lab</h3>
+            <p>Inspect every Xbox &amp; PS5 button, analog trigger depth, stick X/Y vectors, touchpad &amp; rumble motor live.</p>
+            <span class="tile-cta">Open Lab &rarr;</span>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- VIEW 2: PC HOST & QR PAIRING DASHBOARD -->
+    <main id="view-pc" class="view">
+      <div class="pc-grid">
+        <section class="pc-card qr-card">
+          <h2>Connect Your Mobile</h2>
+          <div class="skin-switch" id="transport-tabs" role="group" aria-label="Connection Method">
+            <button class="skin-btn active" data-transport="wifi">Wi-Fi</button>
+            <button class="skin-btn" data-transport="usb">USB Cable</button>
+            <button class="skin-btn" data-transport="bluetooth">Bluetooth</button>
+          </div>
+          <p id="transport-help" class="muted-text">Connect your phone to the same Wi-Fi network as this PC, then scan the QR code or open the address below.</p>
+          <div id="qr-container" class="qr-box"></div>
+          <div id="lan-urls" class="url-list"></div>
+          <div class="pc-live-counts">
+            <div class="stat-chip">
+              <span class="stat-label">Connected Phones</span>
+              <strong id="pc-mobile-count">0</strong>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-label">PC Input Mode</span>
+              <strong id="pc-bridge-status">Checking...</strong>
+            </div>
+          </div>
+          <div class="quick-row">
+            <label for="pc-input-mode">Game Input Driver Mode</label>
+            <select id="pc-input-mode">
+              <option value="auto">Auto (Real Xbox 360 if enabled, else Key/Mouse)</option>
+              <option value="gamepad">Real Xbox 360 Controller (ViGEm XInput)</option>
+              <option value="keyboard">Keyboard + Mouse (Hardware ScanCodes)</option>
+            </select>
+          </div>
+          <p id="pc-diag-note" class="muted-text"></p>
+        </section>
+
+        <section class="pc-card monitor-card">
+          <div class="card-head">
+            <h2>Live Controller Telemetry &amp; Key Mapping</h2>
+            <select id="pc-profile-select">
+              <option value="fps">FPS / Action Shooter</option>
+              <option value="racing">Racing / Arcade Drift</option>
+              <option value="platformer">Fighting / Retro / 2D</option>
+              <option value="desktop">PC Media &amp; Mouse Remote</option>
+            </select>
+          </div>
+          <div id="pc-live-visual" class="live-telemetry">
+            <div class="tele-axes">
+              <div class="tele-stick">
+                <span>Left Stick</span>
+                <div class="mini-stick"><div id="tele-ls-dot" class="mini-dot"></div></div>
+                <code id="tele-ls-val">0.00, 0.00</code>
+              </div>
+              <div class="tele-stick">
+                <span>Right Stick</span>
+                <div class="mini-stick"><div id="tele-rs-dot" class="mini-dot"></div></div>
+                <code id="tele-rs-val">0.00, 0.00</code>
+              </div>
+              <div class="tele-triggers">
+                <div>L2 / LT <div class="bar-track"><div id="tele-lt-bar" class="bar-fill"></div></div></div>
+                <div>R2 / RT <div class="bar-track"><div id="tele-rt-bar" class="bar-fill"></div></div></div>
+                <div class="tele-skin-row">Active Skin: <strong id="tele-skin-name">PS5</strong></div>
+              </div>
+            </div>
+            <div id="tele-active-buttons" class="active-btn-pills">Waiting for mobile input...</div>
+          </div>
+          <div id="mapping-table" class="mapping-grid"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- VIEW 3: ACTIVE CONSOLE / GAME / CONTROLLER STAGE -->
+    <main id="view-play" class="view">
+      <!-- Game Canvas or Controller Info Backdrop -->
+      <div id="stage-backdrop">
+        <canvas id="game-canvas"></canvas>
+
+        <!-- Pure Controller Mode Center HUD -->
+        <div id="pure-controller-hud" class="center-hud">
+          <div class="hud-chip">
+            <span class="hud-title" id="hud-skin-title">PS5 DualSense Wireless</span>
+            <span class="hud-sub" id="hud-profile-name">Profile: FPS / Action Shooter</span>
+          </div>
+          <div class="hud-controls-row">
+            <select id="play-profile-select" title="PC Key Mapping Profile">
+              <option value="fps">Profile: FPS / Shooter</option>
+              <option value="racing">Profile: Racing / Drift</option>
+              <option value="platformer">Profile: Fighting / 2D</option>
+              <option value="desktop">Profile: Media &amp; Mouse</option>
+            </select>
+            <button id="btn-opacity" class="pill-btn">Opacity: 100%</button>
+            <label class="pill-btn" style="display:inline-flex;align-items:center;gap:6px;">
+              Aim <input id="aim-sens-slider" type="range" min="10" max="65" value="34" style="width:70px;accent-color:var(--accent);" />
+            </label>
+          </div>
+          <div id="pure-button-readout" class="live-readout">Press any button, stick, trigger or touchpad</div>
+        </div>
+
+        <!-- Controller Lab Overlay -->
+        <div id="lab-overlay" class="lab-panel hidden">
+          <div class="lab-header">
+            <h3>All-Button Diagnostic Lab</h3>
+            <button id="btn-test-rumble" class="pill-btn">Test Rumble</button>
+          </div>
+          <div class="lab-metrics">
+            <div class="lab-box">
+              <span>Left Stick + L3</span>
+              <code id="lab-ls">0.00, 0.00</code>
+            </div>
+            <div class="lab-box">
+              <span>Right Stick + R3</span>
+              <code id="lab-rs">0.00, 0.00</code>
+            </div>
+            <div class="lab-box">
+              <span>L2 / LT Analog</span>
+              <div class="bar-track"><div id="lab-lt-bar" class="bar-fill"></div></div>
+              <code id="lab-lt-val">0%</code>
+            </div>
+            <div class="lab-box">
+              <span>R2 / RT Analog</span>
+              <div class="bar-track"><div id="lab-rt-bar" class="bar-fill"></div></div>
+              <code id="lab-rt-val">0%</code>
+            </div>
+          </div>
+          <div id="lab-all-buttons" class="lab-btn-matrix"></div>
+        </div>
+      </div>
+
+      <!-- FULL HARDWARE CONTROLLER OVERLAY (PS5 DUALSENSE & XBOX SERIES X) -->
+      <div id="controller-shell" class="controller-shell">
+        <!-- Top Shoulder Row: Triggers (L2/LT, R2/RT) + Bumpers (L1/LB, R1/RB) -->
+        <div class="shoulder-row">
+          <div class="shoulder-group left">
+            <div class="analog-trigger" data-trigger="lt" id="ctrl-lt">
+              <div class="trigger-fill" id="fill-lt"></div>
+              <span class="lbl-ps5">L2</span>
+              <span class="lbl-xbox">LT</span>
+              <small class="trig-pct" id="pct-lt">0%</small>
+            </div>
+            <button class="bumper-btn" data-btn="lb" id="ctrl-lb">
+              <span class="lbl-ps5">L1</span>
+              <span class="lbl-xbox">LB</span>
+            </button>
+          </div>
+
+          <!-- Center System Cluster -->
+          <div class="center-cluster">
+            <div class="system-top-row">
+              <button class="sys-pill" data-btn="view" id="ctrl-view">
+                <span class="lbl-ps5">CREATE</span>
+                <span class="lbl-xbox">VIEW ❐</span>
+              </button>
+
+              <button class="home-guide-btn" data-btn="guide" id="ctrl-guide" title="PS / Xbox Guide Button">
+                <span class="lbl-ps5">PS</span>
+                <span class="lbl-xbox">X</span>
+              </button>
+
+              <button class="sys-pill" data-btn="menu" id="ctrl-menu">
+                <span class="lbl-ps5">OPTIONS</span>
+                <span class="lbl-xbox">MENU ☰</span>
+              </button>
+            </div>
+
+            <!-- PS5 DualSense Touchpad + Lightbar + Mic Mute -->
+            <div class="ps5-only touchpad-wrap">
+              <div id="ctrl-touchpad" class="dualsense-touchpad" data-btn="touchpad">
+                <div class="lightbar-top"></div>
+                <span class="touchpad-hint">TOUCHPAD &bull; SWIPE / CLICK</span>
+                <div id="touchpad-cursor" class="tp-dot"></div>
+              </div>
+              <button class="mic-mute-btn" data-btn="mic" id="ctrl-mic" title="DualSense Mic Mute">
+                <span class="mic-led"></span>
+                <span>MIC</span>
+              </button>
+            </div>
+
+            <!-- Xbox Share Button -->
+            <div class="xbox-only xbox-share-wrap">
+              <button class="sys-pill share-pill" data-btn="share" id="ctrl-share">
+                <span>SHARE ↥</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="shoulder-group right">
+            <div class="analog-trigger" data-trigger="rt" id="ctrl-rt">
+              <div class="trigger-fill" id="fill-rt"></div>
+              <span class="lbl-ps5">R2</span>
+              <span class="lbl-xbox">RT</span>
+              <small class="trig-pct" id="pct-rt">0%</small>
+            </div>
+            <button class="bumper-btn" data-btn="rb" id="ctrl-rb">
+              <span class="lbl-ps5">R1</span>
+              <span class="lbl-xbox">RB</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Main Grips Row: Left (D-Pad + Left Stick/L3) & Right (Face Buttons + Right Stick/R3) -->
+        <div class="grips-row">
+          <!-- LEFT SIDE -->
+          <div class="grip-zone left-zone">
+            <!-- D-Pad -->
+            <div class="dpad-pad" id="ctrl-dpad">
+              <button class="dpad-dir d-up" data-btn="up" aria-label="D-Pad Up">▲</button>
+              <button class="dpad-dir d-right" data-btn="right" aria-label="D-Pad Right">▶</button>
+              <button class="dpad-dir d-down" data-btn="down" aria-label="D-Pad Down">▼</button>
+              <button class="dpad-dir d-left" data-btn="left" aria-label="D-Pad Left">◀</button>
+              <div class="dpad-center"></div>
+            </div>
+
+            <!-- Left Analog Stick + L3 Click -->
+            <div class="stick-module ls-module">
+              <div class="analog-base" data-stick="left" id="stick-left">
+                <div class="stick-ring"></div>
+                <div class="stick-cap" id="cap-left">
+                  <span class="stick-label">L</span>
+                </div>
+              </div>
+              <button class="click-pill" data-btn="l3" id="ctrl-l3">L3</button>
+            </div>
+          </div>
+
+          <!-- RIGHT SIDE -->
+          <div class="grip-zone right-zone">
+            <!-- Face Diamond: North, West, East, South -->
+            <div class="face-diamond">
+              <button class="face-btn f-north" data-btn="north" id="ctrl-north">
+                <span class="lbl-ps5 sym-tri">△</span>
+                <span class="lbl-xbox xb-y">Y</span>
+              </button>
+              <button class="face-btn f-west" data-btn="west" id="ctrl-west">
+                <span class="lbl-ps5 sym-sq">□</span>
+                <span class="lbl-xbox xb-x">X</span>
+              </button>
+              <button class="face-btn f-east" data-btn="east" id="ctrl-east">
+                <span class="lbl-ps5 sym-cir">○</span>
+                <span class="lbl-xbox xb-b">B</span>
+              </button>
+              <button class="face-btn f-south" data-btn="south" id="ctrl-south">
+                <span class="lbl-ps5 sym-crs">✕</span>
+                <span class="lbl-xbox xb-a">A</span>
+              </button>
+            </div>
+
+            <!-- Right Analog Stick + R3 Click -->
+            <div class="stick-module rs-module">
+              <div class="analog-base" data-stick="right" id="stick-right">
+                <div class="stick-ring"></div>
+                <div class="stick-cap" id="cap-right">
+                  <span class="stick-label">R</span>
+                </div>
+              </div>
+              <button class="click-pill" data-btn="r3" id="ctrl-r3">R3</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Portrait Orientation Tip (Dismissible) -->
+      <div id="rotate-banner" class="rotate-banner hidden">
+        <span>Tip: Rotate phone to landscape or tap Fullscreen for best console grip</span>
+        <button id="dismiss-rotate">OK</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="./qr.js"></script>
+  <script src="./controller.js"></script>
+  <script src="./games.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

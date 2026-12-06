@@ -1,0 +1,11 @@
+{
+  "name": "pc-port-mobile-console",
+  "version": "1.0.0",
+  "description": "Mobile Gaming Console & Full Xbox Series X / PS5 DualSense Controller for PC and Built-in Games",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["gamepad", "xbox", "ps5", "dualsense", "mobile-controller", "console"],
+  "license": "MIT"
+}

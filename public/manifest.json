@@ -1,0 +1,18 @@
+{
+  "name": "PC PORT Mobile Console",
+  "short_name": "PC PORT",
+  "description": "Mobile Gaming Console & Full PS5 DualSense / Xbox Series X Controller",
+  "start_url": "/",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#070912",
+  "theme_color": "#0b1022",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

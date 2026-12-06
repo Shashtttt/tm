@@ -1,0 +1,107 @@
+name: Build PC EXE & Android APK Releases
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows-exe:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile PC-PORT-Host.exe
+        shell: cmd
+        run: |
+          mkdir dist 2>nul
+          "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /optimize+ /platform:x64 ^
+            /reference:System.Web.Extensions.dll ^
+            /resource:public\index.html,index.html ^
+            /resource:public\styles.css,styles.css ^
+            /resource:public\app.js,app.js ^
+            /resource:public\controller.js,controller.js ^
+            /resource:public\games.js,games.js ^
+            /resource:public\qr.js,qr.js ^
+            /resource:public\manifest.json,manifest.json ^
+            /resource:public\icon.svg,icon.svg ^
+            /out:dist\PC-PORT-Host.exe pc-host\Program.cs
+
+      - name: Upload Windows EXE artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PC-PORT-Host-Windows
+          path: dist/PC-PORT-Host.exe
+
+  build-android-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Sync latest UI assets into Android app
+        run: |
+          mkdir -p android-app/app/src/main/assets
+          cp -r public/* android-app/app/src/main/assets/
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.7'
+
+      - name: Build Android APK
+        working-directory: android-app
+        run: gradle assembleDebug --no-daemon
+
+      - name: Rename APK for download
+        run: |
+          mkdir -p dist
+          cp android-app/app/build/outputs/apk/debug/app-debug.apk dist/PC-PORT-Mobile.apk
+
+      - name: Upload Android APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PC-PORT-Mobile-Android
+          path: dist/PC-PORT-Mobile.apk
+
+  publish-release:
+    needs: [build-windows-exe, build-android-apk]
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    steps:
+      - name: Download EXE
+        uses: actions/download-artifact@v4
+        with:
+          name: PC-PORT-Host-Windows
+          path: release-files
+
+      - name: Download APK
+        uses: actions/download-artifact@v4
+        with:
+          name: PC-PORT-Mobile-Android
+          path: release-files
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'v1.0.0' }}
+          name: PC PORT Executables (Windows EXE + Android APK)
+          files: |
+            release-files/PC-PORT-Host.exe
+            release-files/PC-PORT-Mobile.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
